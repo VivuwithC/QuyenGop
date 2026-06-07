@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kêu gọi quyên góp</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    padding: 15px;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+h1 {
+    font-size: 20px;
+}
+p {
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.actions {
+    margin-top: 20px;
+}
+
+.donate-btn {
+    width: 100%;
+    padding: 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* SHARE */
+.share-box {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.share-box p {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.share-box button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+}
+
+.zalo { background: #0084ff; }
+.fb { background: #1877f2; }
+.copy { background: #555; }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1>Hai lần mất con, mẹ nghèo cật lực giành giật sự sống cho con gái út</h1>
+
+<p>
+Kể về hành trình chữa bệnh của con, chị Thịnh nghẹn ngào: “Cháu được phát hiện bệnh khi 3 tháng tuổi.
+Từ đó đến giờ, tháng nào cũng phải vào bệnh viện truyền máu, có tháng phải đi 2 lần.
+Hễ thiếu máu là cháu mệt lả, da xanh tái. Nhiều đêm nhìn con thở yếu, tôi chỉ biết ôm con mà khóc”.
+</p>
+
+<p>
+Theo hồ sơ bệnh án, cháu Ngọc Anh mắc bệnh Thalassemia khiến cơ thể không thể sản sinh đủ hồng cầu khỏe mạnh.
+Để duy trì sự sống, cháu phải truyền máu định kỳ suốt đời, đồng thời phải thải sắt nhằm hạn chế nguy cơ tổn thương gan, tim và các cơ quan nội tạng.
+</p>
+
+<p>
+Sau nhiều năm mắc bệnh, cơ thể Ngọc Anh đã xuất hiện những biến chứng nguy hiểm.
+“Truyền máu nhiều nên cháu bị nhiễm sắt, phải thải sắt liên tục. Mỗi lần thải sắt phải nằm viện cả tuần.
+Nếu không thải sắt thì gan, thận sẽ bị ảnh hưởng”, chị Thịnh lo lắng.
+</p>
+
+<p>
+Chi phí điều trị ngày càng tốn kém, bởi ngoài những khoản được Bảo hiểm y tế chi trả,
+gia đình phải mua thêm nhiều loại thuốc.
+</p>
+
+<p>
+Hiện vợ chồng chị còn 2 người con. Con gái lớn sinh năm 2003 đã lập gia đình riêng.
+Nhiều năm liền, gia đình chị Thịnh thuộc diện hộ nghèo tại địa phương.
+Thu nhập chủ yếu dựa vào mấy sào nương rẫy và công việc làm thuê bấp bênh của người chồng.
+</p>
+
+<p>
+“Chồng tôi đi làm thuê nhưng không ổn định. Tôi ở nhà làm nông và chăm con.
+Tháng nào cũng phải đưa con đi viện nên nhiều khi ruộng nương đành bỏ dở”, chị Thịnh chia sẻ.
+</p>
+
+<p>
+Ngôi nhà sàn của gia đình đã xuống cấp. Gian bếp dựng tạm bằng tre nứa đã mối mọt, xiêu vẹo, sàn thủng lỗ chỗ.
+Sau trận bão lớn năm 2024, phía sau nhà bị sạt lở, nền đất sụt lún, tiềm ẩn nguy cơ mất an toàn.
+</p>
+
+<!-- NÚT -->
+<div class="actions">
+
+    <button class="donate-btn" onclick="goDonate()">
+        ❤️ Quyên góp
+    </button>
+
+    <div class="share-box">
+        <p>Chia sẻ qua:</p>
+
+        <button class="zalo" onclick="shareZalo()">Zalo</button>
+        <button class="fb" onclick="shareFacebook()">Facebook</button>
+        <button class="copy" onclick="copyLink()">Copy link</button>
+    </div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+// chuyển trang quyên góp
+function goDonate() {
+    window.location.href = "donate.html"; // sửa nếu khác tên file
+}
+
+// chia sẻ zalo
+function shareZalo() {
+    let url = encodeURIComponent(window.location.href);
+    window.open("https://zalo.me/share?url=" + url);
+}
+
+// chia sẻ facebook
+function shareFacebook() {
+    let url = encodeURIComponent(window.location.href);
+    window.open("https://www.facebook.com/sharer/sharer.php?u=" + url);
+}
+
+// copy link
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Đã copy link!");
+}
+</script>
+
+</body>
+</html>

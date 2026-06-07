@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quyên góp QR CIQ</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 20px;
+}
+.container {
+    max-width: 400px;
+    margin: auto;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #2e7d32;
+    color: white;
+    font-weight: bold;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+#qrBox {
+    margin-top: 15px;
+}
+.info {
+    text-align: left;
+    margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Quyên góp bằng mã QR</h2>
+	
+
+        <!-- Form hiển thị luôn -->
+        <input type="text" id="amount" placeholder="Số tiền (VND)" oninput="formatMoney(this)">
+        <input type="text" id="name" placeholder="Họ và tên">
+        <input type="text" id="note" placeholder="Lời nhắn (VD: MS5905)">
+
+        <button onclick="generateQR()">Tạo mã QR</button>
+
+        <!-- Hiển thị -->
+        <div class="info" id="info"></div>
+        <div id="qrBox"></div>
+
+        <!-- Nút lưu -->
+        <button onclick="downloadQR()" id="saveBtn" style="display:none;">
+            Lưu mã QR
+        </button>
+
+    </div>
+</div>
+
+<script>
+let currentQR = "";
+
+// format tiền chuẩn (fix lỗi mất số 0)
+function formatMoney(input) {
+    let value = input.value.replace(/[^0-9]/g, ""); // chỉ giữ số
+
+    if (value === "") {
+        input.value = "";
+        return;
+    }
+
+    // giữ nguyên giá trị thật rồi format
+    let number = parseInt(value, 10);
+
+    input.value = number.toLocaleString("en-US"); // dùng en-US để chắc chắn có dấu phẩy
+}
+
+// tạo QR
+function generateQR() {
+    let rawAmount = document.getElementById("amount").value.replace(/,/g, "");
+    let name = document.getElementById("name").value.trim();
+    let note = document.getElementById("note").value.trim();
+
+    if (!rawAmount || !name || !note) {
+        alert("Nhập đầy đủ thông tin!");
+        return;
+    }
+
+    // 🔧 sửa thông tin tài khoản tại đây
+    let bank = "970436"; // Vietcombank
+    let account = "1017378606";
+
+    let content = name + " ung ho " + note;
+
+    let qrLink = `https://img.vietqr.io/image/${bank}-${account}-compact.png?amount=${rawAmount}&addInfo=${encodeURIComponent(content)}`;
+
+    currentQR = qrLink;
+
+    // hiển thị info
+    document.getElementById("info").innerHTML = `
+        <b>Số tiền:</b> ${Number(rawAmount).toLocaleString("en-US")} VND <br>
+        <b>Họ tên:</b> ${name} <br>
+        <b>Lời nhắn:</b> ${note}
+    `;
+
+    // hiển thị QR
+    document.getElementById("qrBox").innerHTML = `
+        <img src="${qrLink}" width="220">
+    `;
+
+    document.getElementById("saveBtn").style.display = "block";
+}
+
+// tải QR
+function downloadQR() {
+    if (!currentQR) {
+        alert("Chưa có QR!");
+        return;
+    }
+
+    let img = new Image();
+    img.crossOrigin = "anonymous"; // cho phép load ảnh ngoài
+
+    img.onload = function () {
+        let canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        let ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        // chuyển thành file PNG
+        let dataURL = canvas.toDataURL("image/png");
+
+        let a = document.createElement("a");
+        a.href = dataURL;
+        a.download = "QR_quyen_gop.png";
+        a.click();
+    };
+
+    img.src = currentQR;
+}
+</script>
+
+</body>
+</html>
